@@ -1,7 +1,7 @@
 package com.github.ericdahl.spring_boot_factors
 
 import org.springframework.boot.SpringApplication
-import org.springframework.boot.actuate.metrics.CounterService
+import io.micrometer.core.instrument.MeterRegistry
 import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.cache.CacheManager
 import org.springframework.cache.annotation.EnableCaching
@@ -9,7 +9,7 @@ import org.springframework.cache.support.SimpleCacheManager
 import org.springframework.context.annotation.Bean
 import org.springframework.web.filter.ShallowEtagHeaderFilter
 
-import javax.servlet.Filter
+import jakarta.servlet.Filter
 
 @SpringBootApplication
 @EnableCaching
@@ -20,8 +20,8 @@ class app {
     }
 
     @Bean
-    public CacheManager cacheManager(CounterService counterService) {
-        new SimpleCacheManager(caches: [new CountingMapCache("factors", counterService)])
+    public CacheManager cacheManager(MeterRegistry meterRegistry) {
+        new SimpleCacheManager(caches: [new CountingMapCache("factors", meterRegistry)])
     }
 
     @Bean
